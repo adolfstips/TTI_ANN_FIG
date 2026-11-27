@@ -1,0 +1,22 @@
+# ==============================================================================
+# R Package Dependencies for TTI_ANN_FIG (Stips et al., 2026)
+# Checked automatically at startup by 00_Run_All_Workflow.R
+# ==============================================================================
+torch
+terra
+abind
+dplyr
+tidyr
+tibble
+Metrics
+cvms
+gt
+ggplot2
+ggpubr
+patchwork
+scales
+shapviz
+sf
+tidyterra
+rnaturalearth
+rnaturalearthdata

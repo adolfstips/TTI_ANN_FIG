@@ -1,0 +1,611 @@
+======================================================================
+TTI_ANN_FIG MASTER WORKFLOW LOG
+Started at : 2026-11-26 12:59:37 CET
+R Version  : R version 4.6.2 (2026-10-29 ucrt) (x86_64-w64-mingw32)
+GPU Device : CUDA GPU (CUDA 12.8.0)
+Sleep Guard: Active (Windows ES_SYSTEM_REQUIRED held until completion)
+======================================================================
+
+======================================================================
+EXECUTING: 01_Kfold_MLP_SPAT.R | Started at: 12:59:37
+======================================================================
+
+==================================================
+Starting 10-Fold Spatial CV (MLP_SPAT) for: MSFD_Baseline
+==================================================
+   Running Fold 1 / 10...
+      Fold 1 early stopped at epoch 74.
+   Running Fold 2 / 10...
+      Fold 2 early stopped at epoch 102.
+   Running Fold 3 / 10...
+      Fold 3 early stopped at epoch 99.
+   Running Fold 4 / 10...
+      Fold 4 early stopped at epoch 107.
+   Running Fold 5 / 10...
+      Fold 5 early stopped at epoch 105.
+   Running Fold 6 / 10...
+      Fold 6 early stopped at epoch 64.
+   Running Fold 7 / 10...
+      Fold 7 early stopped at epoch 68.
+   Running Fold 8 / 10...
+      Fold 8 early stopped at epoch 99.
+   Running Fold 9 / 10...
+      Fold 9 early stopped at epoch 63.
+   Running Fold 10 / 10...
+      Fold 10 early stopped at epoch 91.
+
+==================================================
+Starting 10-Fold Spatial CV (MLP_SPAT) for: Remote_Sensing
+==================================================
+   Running Fold 1 / 10...
+      Fold 1 early stopped at epoch 82.
+   Running Fold 2 / 10...
+      Fold 2 early stopped at epoch 79.
+   Running Fold 3 / 10...
+      Fold 3 early stopped at epoch 100.
+   Running Fold 4 / 10...
+      Fold 4 early stopped at epoch 76.
+   Running Fold 5 / 10...
+      Fold 5 early stopped at epoch 131.
+   Running Fold 6 / 10...
+      Fold 6 early stopped at epoch 111.
+   Running Fold 7 / 10...
+      Fold 7 early stopped at epoch 91.
+   Running Fold 8 / 10...
+      Fold 8 early stopped at epoch 78.
+   Running Fold 9 / 10...
+      Fold 9 early stopped at epoch 69.
+   Running Fold 10 / 10...
+      Fold 10 early stopped at epoch 107.
+
+==================================================
+Starting 10-Fold Spatial CV (MLP_SPAT) for: Comprehensive
+==================================================
+   Running Fold 1 / 10...
+      Fold 1 early stopped at epoch 101.
+   Running Fold 2 / 10...
+      Fold 2 early stopped at epoch 112.
+   Running Fold 3 / 10...
+      Fold 3 early stopped at epoch 125.
+   Running Fold 4 / 10...
+      Fold 4 early stopped at epoch 123.
+   Running Fold 5 / 10...
+      Fold 5 early stopped at epoch 93.
+   Running Fold 6 / 10...
+      Fold 6 early stopped at epoch 81.
+   Running Fold 7 / 10...
+      Fold 7 early stopped at epoch 81.
+   Running Fold 8 / 10...
+      Fold 8 early stopped at epoch 120.
+   Running Fold 9 / 10...
+      Fold 9 early stopped at epoch 94.
+   Running Fold 10 / 10...
+      Fold 10 early stopped at epoch 129.
+# A tibble: 3 × 14
+  Scenario       RMSE_Mean RMSE_CI R2_Mean  R2_CI ACC_Mean  ACC_CI Prec_Mean Prec_CI
+  <chr>              <dbl>   <dbl>   <dbl>  <dbl>    <dbl>   <dbl>     <dbl>   <dbl>
+1 Comprehensive     0.0612 0.00258   0.787 0.0106    0.880 0.00676     0.882 0.00850
+2 MSFD_Baseline     0.0726 0.00426   0.701 0.0221    0.862 0.00861     0.863 0.0117 
+3 Remote_Sensing    0.0805 0.00337   0.633 0.0123    0.847 0.00530     0.874 0.0137 
+  Rec_Mean Rec_CI F1_Mean   F1_CI N_Splits
+     <dbl>  <dbl>   <dbl>   <dbl>    <int>
+1    0.840 0.0142   0.860 0.00890       10
+2    0.816 0.0208   0.838 0.0127        10
+3    0.762 0.0208   0.814 0.0110        10
+# A tibble: 16 × 4
+   Scenario       Feature SHAP_Mean  SHAP_CI
+   <chr>          <chr>       <dbl>    <dbl>
+ 1 Comprehensive  Depth      0.0462 0.00296 
+ 2 Comprehensive  Secchi     0.0282 0.00393 
+ 3 Comprehensive  Chla       0.0238 0.00145 
+ 4 Comprehensive  Pho        0.0193 0.00133 
+ 5 Comprehensive  Nit        0.0179 0.00105 
+ 6 Comprehensive  DO2_mg     0.0161 0.00186 
+ 7 Comprehensive  Temp       0.0102 0.000508
+ 8 MSFD_Baseline  Secchi     0.0400 0.00337 
+ 9 MSFD_Baseline  Chla       0.0300 0.000925
+10 MSFD_Baseline  Nit        0.0207 0.000883
+11 MSFD_Baseline  Pho        0.0202 0.00143 
+12 MSFD_Baseline  DO2_mg     0.0173 0.00250 
+13 Remote_Sensing Secchi     0.0377 0.00345 
+14 Remote_Sensing Chla       0.0348 0.00296 
+15 Remote_Sensing Depth      0.0340 0.00238 
+16 Remote_Sensing Temp       0.0144 0.000688
+
+COMPLETED MLP_SPAT in 32.00 minutes!
+COMPLETED: 01_Kfold_MLP_SPAT.R in 32.00 minutes.
+
+======================================================================
+EXECUTING: 02_Kfold_LSTM_SPAT.R | Started at: 13:31:37
+======================================================================
+
+==================================================
+Starting 10-Fold Spatial CV (LSTM_SPAT) for: MSFD_Baseline
+==================================================
+   Running Fold 1 / 10...
+   Running Fold 2 / 10...
+   Running Fold 3 / 10...
+      Fold 3 early stopped at epoch 145.
+   Running Fold 4 / 10...
+   Running Fold 5 / 10...
+   Running Fold 6 / 10...
+   Running Fold 7 / 10...
+      Fold 7 early stopped at epoch 139.
+   Running Fold 8 / 10...
+   Running Fold 9 / 10...
+   Running Fold 10 / 10...
+
+==================================================
+Starting 10-Fold Spatial CV (LSTM_SPAT) for: Remote_Sensing
+==================================================
+   Running Fold 1 / 10...
+   Running Fold 2 / 10...
+   Running Fold 3 / 10...
+   Running Fold 4 / 10...
+   Running Fold 5 / 10...
+   Running Fold 6 / 10...
+   Running Fold 7 / 10...
+      Fold 7 early stopped at epoch 92.
+   Running Fold 8 / 10...
+   Running Fold 9 / 10...
+      Fold 9 early stopped at epoch 139.
+   Running Fold 10 / 10...
+
+==================================================
+Starting 10-Fold Spatial CV (LSTM_SPAT) for: Comprehensive
+==================================================
+   Running Fold 1 / 10...
+   Running Fold 2 / 10...
+   Running Fold 3 / 10...
+   Running Fold 4 / 10...
+      Fold 4 early stopped at epoch 123.
+   Running Fold 5 / 10...
+   Running Fold 6 / 10...
+   Running Fold 7 / 10...
+   Running Fold 8 / 10...
+   Running Fold 9 / 10...
+   Running Fold 10 / 10...
+# A tibble: 3 × 14
+  Scenario       RMSE_Mean RMSE_CI R2_Mean   R2_CI ACC_Mean  ACC_CI Prec_Mean Prec_CI
+  <chr>              <dbl>   <dbl>   <dbl>   <dbl>    <dbl>   <dbl>     <dbl>   <dbl>
+1 Comprehensive     0.0389 0.00228   0.915 0.00575    0.936 0.00356     0.910 0.00706
+2 MSFD_Baseline     0.0420 0.00310   0.900 0.0109     0.932 0.00411     0.906 0.00806
+3 Remote_Sensing    0.0420 0.00333   0.900 0.0133     0.933 0.00482     0.905 0.00894
+  Rec_Mean Rec_CI F1_Mean   F1_CI N_Splits
+     <dbl>  <dbl>   <dbl>   <dbl>    <int>
+1    0.901 0.0142   0.905 0.00847       10
+2    0.893 0.0157   0.899 0.00836       10
+3    0.896 0.0117   0.901 0.00890       10
+# A tibble: 16 × 4
+   Scenario       Feature SHAP_Mean  SHAP_CI
+   <chr>          <chr>       <dbl>    <dbl>
+ 1 Comprehensive  Secchi     0.0470 0.00495 
+ 2 Comprehensive  Chla       0.0378 0.00303 
+ 3 Comprehensive  Depth      0.0245 0.00244 
+ 4 Comprehensive  Pho        0.0230 0.00167 
+ 5 Comprehensive  Temp       0.0216 0.000772
+ 6 Comprehensive  Nit        0.0207 0.00145 
+ 7 Comprehensive  DO2_mg     0.0132 0.000734
+ 8 MSFD_Baseline  Secchi     0.0480 0.00542 
+ 9 MSFD_Baseline  Chla       0.0403 0.00422 
+10 MSFD_Baseline  Nit        0.0252 0.00139 
+11 MSFD_Baseline  Pho        0.0246 0.000965
+12 MSFD_Baseline  DO2_mg     0.0188 0.00164 
+13 Remote_Sensing Secchi     0.0465 0.00394 
+14 Remote_Sensing Chla       0.0365 0.00312 
+15 Remote_Sensing Depth      0.0339 0.00275 
+16 Remote_Sensing Temp       0.0324 0.00173 
+
+--- TEMPORAL INERTIA DIAGNOSTIC (LSTM_SPAT Comprehensive: Steps 1-6 vs Step 7) ---
+# A tibble: 1 × 6
+  History_SHAP_Mean Current_SHAP_Mean History_Pct_Mean History_Pct_CI History_Dyn_Pct_Mean
+              <dbl>             <dbl>            <dbl>          <dbl>                <dbl>
+1            0.0899            0.0258             77.7           1.64                 77.1
+  History_Dyn_Pct_CI
+               <dbl>
+1               1.72
+
+COMPLETED LSTM_SPAT in 54.88 minutes!
+COMPLETED: 02_Kfold_LSTM_SPAT.R in 54.88 minutes.
+
+======================================================================
+EXECUTING: 03_Rolling_MLP_TIME.R | Started at: 14:26:31
+======================================================================
+
+==================================================
+Executing Rolling Temporal Extrapolation (MLP_TIME) for: MSFD_Baseline
+==================================================
+
+   --- Rolling Origin: Train 1-7 | Val 8 | Target 9 (1995) ---
+
+   --- Rolling Origin: Train 1-8 | Val 9 | Target 10 (2000) ---
+
+   --- Rolling Origin: Train 1-9 | Val 10 | Target 11 (2005) ---
+
+   --- Rolling Origin: Train 1-10 | Val 11 | Target 12 (2010) ---
+
+   --- Rolling Origin: Train 1-11 | Val 12 | Target 13 (2015) ---
+
+   --- Rolling Origin: Train 1-12 | Val 13 | Target 14 (2020) ---
+
+==================================================
+Executing Rolling Temporal Extrapolation (MLP_TIME) for: Remote_Sensing
+==================================================
+
+   --- Rolling Origin: Train 1-7 | Val 8 | Target 9 (1995) ---
+
+   --- Rolling Origin: Train 1-8 | Val 9 | Target 10 (2000) ---
+
+   --- Rolling Origin: Train 1-9 | Val 10 | Target 11 (2005) ---
+
+   --- Rolling Origin: Train 1-10 | Val 11 | Target 12 (2010) ---
+
+   --- Rolling Origin: Train 1-11 | Val 12 | Target 13 (2015) ---
+
+   --- Rolling Origin: Train 1-12 | Val 13 | Target 14 (2020) ---
+
+==================================================
+Executing Rolling Temporal Extrapolation (MLP_TIME) for: Comprehensive
+==================================================
+
+   --- Rolling Origin: Train 1-7 | Val 8 | Target 9 (1995) ---
+
+   --- Rolling Origin: Train 1-8 | Val 9 | Target 10 (2000) ---
+
+   --- Rolling Origin: Train 1-9 | Val 10 | Target 11 (2005) ---
+
+   --- Rolling Origin: Train 1-10 | Val 11 | Target 12 (2010) ---
+
+   --- Rolling Origin: Train 1-11 | Val 12 | Target 13 (2015) ---
+
+   --- Rolling Origin: Train 1-12 | Val 13 | Target 14 (2020) ---
+# A tibble: 3 × 14
+  Scenario       RMSE_Mean RMSE_CI R2_Mean R2_CI ACC_Mean ACC_CI Prec_Mean Prec_CI
+  <chr>              <dbl>   <dbl>   <dbl> <dbl>    <dbl>  <dbl>     <dbl>   <dbl>
+1 Comprehensive     0.0888  0.0147   0.550 0.130    0.865 0.0421     0.853  0.0423
+2 MSFD_Baseline     0.0994  0.0139   0.447 0.105    0.846 0.0235     0.829  0.0219
+3 Remote_Sensing    0.102   0.0146   0.414 0.147    0.842 0.0455     0.846  0.0478
+  Rec_Mean Rec_CI F1_Mean  F1_CI N_Splits
+     <dbl>  <dbl>   <dbl>  <dbl>    <int>
+1    0.831 0.0344   0.841 0.0293        6
+2    0.802 0.0332   0.814 0.0155        6
+3    0.775 0.0454   0.807 0.0376        6
+# A tibble: 16 × 4
+   Scenario       Feature SHAP_Mean SHAP_CI
+   <chr>          <chr>       <dbl>   <dbl>
+ 1 Comprehensive  Depth      0.0728 0.00466
+ 2 Comprehensive  Secchi     0.0295 0.00545
+ 3 Comprehensive  Chla       0.0232 0.00512
+ 4 Comprehensive  Pho        0.0194 0.00240
+ 5 Comprehensive  DO2_mg     0.0192 0.00305
+ 6 Comprehensive  Temp       0.0177 0.00297
+ 7 Comprehensive  Nit        0.0133 0.00459
+ 8 MSFD_Baseline  Secchi     0.0643 0.00715
+ 9 MSFD_Baseline  Chla       0.0298 0.00498
+10 MSFD_Baseline  DO2_mg     0.0247 0.00801
+11 MSFD_Baseline  Nit        0.0167 0.00508
+12 MSFD_Baseline  Pho        0.0166 0.00308
+13 Remote_Sensing Depth      0.0595 0.00967
+14 Remote_Sensing Chla       0.0413 0.00749
+15 Remote_Sensing Secchi     0.0402 0.0106 
+16 Remote_Sensing Temp       0.0178 0.00472
+
+COMPLETED MLP_TIME in 6.72 minutes!
+COMPLETED: 03_Rolling_MLP_TIME.R in 6.72 minutes.
+
+======================================================================
+EXECUTING: 04_Rolling_LSTM_TIME.R | Started at: 14:33:14
+======================================================================
+
+==================================================
+Executing Rolling Temporal Extrapolation (LSTM_TIME) for: MSFD_Baseline
+==================================================
+
+   --- Rolling Origin: Train 7-7 | Val 8 | Target 9 (1995) ---
+
+   --- Rolling Origin: Train 7-8 | Val 9 | Target 10 (2000) ---
+
+   --- Rolling Origin: Train 7-9 | Val 10 | Target 11 (2005) ---
+
+   --- Rolling Origin: Train 7-10 | Val 11 | Target 12 (2010) ---
+
+   --- Rolling Origin: Train 7-11 | Val 12 | Target 13 (2015) ---
+
+   --- Rolling Origin: Train 7-12 | Val 13 | Target 14 (2020) ---
+
+==================================================
+Executing Rolling Temporal Extrapolation (LSTM_TIME) for: Remote_Sensing
+==================================================
+
+   --- Rolling Origin: Train 7-7 | Val 8 | Target 9 (1995) ---
+
+   --- Rolling Origin: Train 7-8 | Val 9 | Target 10 (2000) ---
+
+   --- Rolling Origin: Train 7-9 | Val 10 | Target 11 (2005) ---
+
+   --- Rolling Origin: Train 7-10 | Val 11 | Target 12 (2010) ---
+
+   --- Rolling Origin: Train 7-11 | Val 12 | Target 13 (2015) ---
+
+   --- Rolling Origin: Train 7-12 | Val 13 | Target 14 (2020) ---
+
+==================================================
+Executing Rolling Temporal Extrapolation (LSTM_TIME) for: Comprehensive
+==================================================
+
+   --- Rolling Origin: Train 7-7 | Val 8 | Target 9 (1995) ---
+
+   --- Rolling Origin: Train 7-8 | Val 9 | Target 10 (2000) ---
+
+   --- Rolling Origin: Train 7-9 | Val 10 | Target 11 (2005) ---
+
+   --- Rolling Origin: Train 7-10 | Val 11 | Target 12 (2010) ---
+
+   --- Rolling Origin: Train 7-11 | Val 12 | Target 13 (2015) ---
+
+   --- Rolling Origin: Train 7-12 | Val 13 | Target 14 (2020) ---
+# A tibble: 3 × 14
+  Scenario       RMSE_Mean RMSE_CI R2_Mean R2_CI ACC_Mean ACC_CI Prec_Mean Prec_CI
+  <chr>              <dbl>   <dbl>   <dbl> <dbl>    <dbl>  <dbl>     <dbl>   <dbl>
+1 Comprehensive      0.108  0.0203   0.333 0.234    0.827 0.0413     0.796  0.0500
+2 MSFD_Baseline      0.111  0.0188   0.305 0.197    0.810 0.0448     0.775  0.0795
+3 Remote_Sensing     0.108  0.0225   0.322 0.264    0.823 0.0417     0.816  0.0646
+  Rec_Mean Rec_CI F1_Mean  F1_CI N_Splits
+     <dbl>  <dbl>   <dbl>  <dbl>    <int>
+1    0.806 0.0665   0.797 0.0373        6
+2    0.798 0.0656   0.779 0.0413        6
+3    0.763 0.0513   0.785 0.0362        6
+# A tibble: 16 × 4
+   Scenario       Feature SHAP_Mean SHAP_CI
+   <chr>          <chr>       <dbl>   <dbl>
+ 1 Comprehensive  Depth      0.0718 0.0151 
+ 2 Comprehensive  Secchi     0.0693 0.0117 
+ 3 Comprehensive  Chla       0.0543 0.0134 
+ 4 Comprehensive  Temp       0.0296 0.0104 
+ 5 Comprehensive  Nit        0.0236 0.00905
+ 6 Comprehensive  DO2_mg     0.0204 0.00574
+ 7 Comprehensive  Pho        0.0193 0.00536
+ 8 MSFD_Baseline  Secchi     0.107  0.0188 
+ 9 MSFD_Baseline  Chla       0.0551 0.0195 
+10 MSFD_Baseline  Nit        0.0265 0.00422
+11 MSFD_Baseline  DO2_mg     0.0210 0.00582
+12 MSFD_Baseline  Pho        0.0204 0.00702
+13 Remote_Sensing Secchi     0.0902 0.0198 
+14 Remote_Sensing Chla       0.0645 0.0219 
+15 Remote_Sensing Depth      0.0554 0.00561
+16 Remote_Sensing Temp       0.0245 0.00896
+
+--- TEMPORAL INERTIA DIAGNOSTIC (LSTM_TIME Comprehensive: Steps 1-6 vs Step 7) ---
+# A tibble: 1 × 6
+  History_SHAP_Mean Current_SHAP_Mean History_Pct_Mean History_Pct_CI History_Dyn_Pct_Mean
+              <dbl>             <dbl>            <dbl>          <dbl>                <dbl>
+1             0.110            0.0251             81.8           3.05                 83.0
+  History_Dyn_Pct_CI
+               <dbl>
+1               2.94
+
+COMPLETED LSTM_TIME in 4.19 minutes!
+COMPLETED: 04_Rolling_LSTM_TIME.R in 4.20 minutes.
+
+======================================================================
+EXECUTING: 05_Spatial_Ensemble_MLP_SPAT.R | Started at: 14:37:27
+======================================================================
+
+==================================================
+Generating 10-Fold Spatial Ensemble (MLP_SPAT - Comprehensive)
+==================================================
+   Training Ensemble Member 1 / 10...
+      Member 1 early stopped at epoch 101.
+   Training Ensemble Member 2 / 10...
+      Member 2 early stopped at epoch 112.
+   Training Ensemble Member 3 / 10...
+      Member 3 early stopped at epoch 125.
+   Training Ensemble Member 4 / 10...
+      Member 4 early stopped at epoch 123.
+   Training Ensemble Member 5 / 10...
+      Member 5 early stopped at epoch 93.
+   Training Ensemble Member 6 / 10...
+      Member 6 early stopped at epoch 81.
+   Training Ensemble Member 7 / 10...
+      Member 7 early stopped at epoch 81.
+   Training Ensemble Member 8 / 10...
+      Member 8 early stopped at epoch 120.
+   Training Ensemble Member 9 / 10...
+      Member 9 early stopped at epoch 94.
+   Training Ensemble Member 10 / 10...
+      Member 10 early stopped at epoch 129.
+
+Calculating Fisher-Z ensemble statistics for Figures 5, 6, and S3...
+
+COMPLETED 05_Spatial_Ensemble_MLP_SPAT.R in 11.92 minutes!
+  - ./Output/Ensemble_Map_Data_MLP_SPAT.rds
+  - ./Output/Ensemble_TimeSeries_MLP_SPAT.rds
+COMPLETED: 05_Spatial_Ensemble_MLP_SPAT.R in 11.92 minutes.
+
+======================================================================
+EXECUTING: 11_Controlled_SPAT_Comparison_SM.R | Started at: 14:49:22
+======================================================================
+Execution device: cuda 
+
+==================================================================
+Controlled Spatial Comparison (1985-2020 Common Test Set): MSFD_Baseline
+==================================================================
+   Running Fold 1 / 10 ...
+   Running Fold 2 / 10 ...
+   Running Fold 3 / 10 ...
+   Running Fold 4 / 10 ...
+   Running Fold 5 / 10 ...
+   Running Fold 6 / 10 ...
+   Running Fold 7 / 10 ...
+   Running Fold 8 / 10 ...
+   Running Fold 9 / 10 ...
+   Running Fold 10 / 10 ...
+Completed scenario MSFD_Baseline in 35.53 minutes.
+
+==================================================================
+Controlled Spatial Comparison (1985-2020 Common Test Set): Remote_Sensing
+==================================================================
+   Running Fold 1 / 10 ...
+   Running Fold 2 / 10 ...
+   Running Fold 3 / 10 ...
+   Running Fold 4 / 10 ...
+   Running Fold 5 / 10 ...
+   Running Fold 6 / 10 ...
+   Running Fold 7 / 10 ...
+   Running Fold 8 / 10 ...
+   Running Fold 9 / 10 ...
+   Running Fold 10 / 10 ...
+Completed scenario Remote_Sensing in 34.90 minutes.
+
+==================================================================
+Controlled Spatial Comparison (1985-2020 Common Test Set): Comprehensive
+==================================================================
+   Running Fold 1 / 10 ...
+   Running Fold 2 / 10 ...
+   Running Fold 3 / 10 ...
+   Running Fold 4 / 10 ...
+   Running Fold 5 / 10 ...
+   Running Fold 6 / 10 ...
+   Running Fold 7 / 10 ...
+   Running Fold 8 / 10 ...
+   Running Fold 9 / 10 ...
+   Running Fold 10 / 10 ...
+Completed scenario Comprehensive in 36.32 minutes.
+# A tibble: 6 × 5
+  Architecture             Scenario       ACC            RMSE           R2            
+  <chr>                    <chr>          <chr>          <chr>          <chr>         
+1 MLP_SPAT_14Pentads_Check Comprehensive  0.880 (±0.007) 0.061 (±0.003) 0.787 (±0.011)
+2 MLP_SPAT_14Pentads_Check MSFD_Baseline  0.862 (±0.009) 0.073 (±0.004) 0.701 (±0.022)
+3 MLP_SPAT_14Pentads_Check Remote_Sensing 0.847 (±0.005) 0.080 (±0.003) 0.633 (±0.012)
+4 MLP_SPAT_Common8         Comprehensive  0.901 (±0.008) 0.059 (±0.003) 0.805 (±0.011)
+5 MLP_SPAT_Common8         MSFD_Baseline  0.887 (±0.009) 0.070 (±0.005) 0.725 (±0.024)
+6 MLP_SPAT_Common8         Remote_Sensing 0.878 (±0.009) 0.080 (±0.005) 0.638 (±0.023)
+# A tibble: 9 × 6
+  Architecture      Scenario       Accuracy       F1_Score       RMSE          
+  <fct>             <fct>          <chr>          <chr>          <chr>         
+1 MLP_SPAT_Common8  Comprehensive  0.901 (±0.008) 0.848 (±0.012) 0.059 (±0.003)
+2 MLP_SPAT_Common8  MSFD_Baseline  0.887 (±0.009) 0.826 (±0.018) 0.070 (±0.005)
+3 MLP_SPAT_Common8  Remote_Sensing 0.878 (±0.009) 0.808 (±0.014) 0.080 (±0.005)
+4 MLP_SEQ7_Windowed Comprehensive  0.920 (±0.007) 0.879 (±0.012) 0.047 (±0.003)
+5 MLP_SEQ7_Windowed MSFD_Baseline  0.917 (±0.007) 0.873 (±0.015) 0.051 (±0.003)
+6 MLP_SEQ7_Windowed Remote_Sensing 0.913 (±0.007) 0.865 (±0.015) 0.050 (±0.003)
+7 LSTM_SPAT_Common8 Comprehensive  0.936 (±0.004) 0.905 (±0.008) 0.039 (±0.002)
+8 LSTM_SPAT_Common8 MSFD_Baseline  0.932 (±0.004) 0.899 (±0.008) 0.042 (±0.003)
+9 LSTM_SPAT_Common8 Remote_Sensing 0.933 (±0.005) 0.901 (±0.009) 0.042 (±0.003)
+  R2            
+  <chr>         
+1 0.805 (±0.011)
+2 0.725 (±0.024)
+3 0.638 (±0.023)
+4 0.877 (±0.008)
+5 0.855 (±0.012)
+6 0.856 (±0.010)
+7 0.915 (±0.006)
+8 0.900 (±0.011)
+9 0.900 (±0.013)
+# A tibble: 9 × 8
+  Group                                             Scenario       Accuracy       
+  <chr>                                             <chr>          <chr>          
+1 LSTM_SPAT minus MLP_SPAT (Common 1985-2020)       Comprehensive  +0.035 (±0.007)
+2 LSTM_SPAT minus MLP_SPAT (Common 1985-2020)       MSFD_Baseline  +0.045 (±0.006)
+3 LSTM_SPAT minus MLP_SPAT (Common 1985-2020)       Remote_Sensing +0.054 (±0.007)
+4 MLP_SEQ7 minus MLP_SPAT (35-yr Window Effect)     Comprehensive  +0.020 (±0.004)
+5 MLP_SEQ7 minus MLP_SPAT (35-yr Window Effect)     MSFD_Baseline  +0.030 (±0.004)
+6 MLP_SEQ7 minus MLP_SPAT (35-yr Window Effect)     Remote_Sensing +0.034 (±0.007)
+7 LSTM_SPAT minus MLP_SEQ7 (Pure Recurrence Effect) Comprehensive  +0.016 (±0.006)
+8 LSTM_SPAT minus MLP_SEQ7 (Pure Recurrence Effect) MSFD_Baseline  +0.015 (±0.004)
+9 LSTM_SPAT minus MLP_SEQ7 (Pure Recurrence Effect) Remote_Sensing +0.020 (±0.004)
+  F1_Score        RMSE            R2              Paired_p_RMSE Paired_p_F1
+  <chr>           <chr>           <chr>           <chr>         <chr>      
+1 +0.057 (±0.010) -0.020 (±0.002) +0.109 (±0.009) 5.54e-09      1.05e-06   
+2 +0.073 (±0.012) -0.028 (±0.004) +0.175 (±0.023) 1.65e-07      7.98e-07   
+3 +0.092 (±0.011) -0.038 (±0.004) +0.262 (±0.027) 3.53e-08      5.30e-08   
+4 +0.031 (±0.006) -0.012 (±0.001) +0.072 (±0.007) 5.88e-08      1.91e-06   
+5 +0.046 (±0.004) -0.019 (±0.003) +0.130 (±0.021) 1.06e-06      2.51e-09   
+6 +0.057 (±0.012) -0.030 (±0.003) +0.218 (±0.024) 3.63e-08      7.27e-06   
+7 +0.026 (±0.011) -0.008 (±0.001) +0.038 (±0.006) 2.41e-07      8.89e-04   
+8 +0.026 (±0.009) -0.009 (±0.002) +0.046 (±0.009) 4.31e-06      3.27e-04   
+9 +0.036 (±0.008) -0.009 (±0.002) +0.044 (±0.010) 1.87e-05      1.16e-05   
+
+COMPLETED 11_Controlled_SPAT_Comparison_SM.R in 106.78 minutes!
+COMPLETED: 11_Controlled_SPAT_Comparison_SM.R in 106.78 minutes.
+
+======================================================================
+EXECUTING: 06_Generate_Manuscript_Tables.R | Started at: 16:36:10
+======================================================================
+
+==================================================================
+TABLE 2: SPATIAL EXTRAPOLATION PERFORMANCE (SECTION 3.1)
+==================================================================
+# A tibble: 6 × 6
+  Architecture Scenario       Accuracy       F1_Score       RMSE           R2            
+  <chr>        <chr>          <chr>          <chr>          <chr>          <chr>         
+1 LSTM_SPAT    Comprehensive  0.936 (±0.004) 0.905 (±0.008) 0.039 (±0.002) 0.915 (±0.006)
+2 LSTM_SPAT    MSFD_Baseline  0.932 (±0.004) 0.899 (±0.008) 0.042 (±0.003) 0.900 (±0.011)
+3 LSTM_SPAT    Remote_Sensing 0.933 (±0.005) 0.901 (±0.009) 0.042 (±0.003) 0.900 (±0.013)
+4 MLP_SPAT     Comprehensive  0.880 (±0.007) 0.860 (±0.009) 0.061 (±0.003) 0.787 (±0.011)
+5 MLP_SPAT     MSFD_Baseline  0.862 (±0.009) 0.838 (±0.013) 0.073 (±0.004) 0.701 (±0.022)
+6 MLP_SPAT     Remote_Sensing 0.847 (±0.005) 0.814 (±0.011) 0.080 (±0.003) 0.633 (±0.012)
+
+==================================================================
+TABLE 3: OUT-OF-SAMPLE TEMPORAL EXTRAPOLATION PERFORMANCE (SECTION 3.2)
+==================================================================
+# A tibble: 6 × 6
+  Architecture Scenario       Accuracy       F1_Score       RMSE           R2            
+  <chr>        <chr>          <chr>          <chr>          <chr>          <chr>         
+1 LSTM_TIME    Comprehensive  0.827 (±0.041) 0.797 (±0.037) 0.108 (±0.020) 0.333 (±0.234)
+2 LSTM_TIME    MSFD_Baseline  0.810 (±0.045) 0.779 (±0.041) 0.111 (±0.019) 0.305 (±0.197)
+3 LSTM_TIME    Remote_Sensing 0.823 (±0.042) 0.785 (±0.036) 0.108 (±0.023) 0.322 (±0.264)
+4 MLP_TIME     Comprehensive  0.865 (±0.042) 0.841 (±0.029) 0.089 (±0.015) 0.550 (±0.130)
+5 MLP_TIME     MSFD_Baseline  0.846 (±0.023) 0.814 (±0.015) 0.099 (±0.014) 0.447 (±0.105)
+6 MLP_TIME     Remote_Sensing 0.842 (±0.046) 0.807 (±0.038) 0.102 (±0.015) 0.414 (±0.147)
+
+==================================================================
+TABLE 4: GLOBAL FEATURE IMPORTANCE - SHAP (SECTION 3.3)
+==================================================================
+# A tibble: 7 × 5
+  Feature MLP_SPAT         LSTM_SPAT        MLP_TIME         LSTM_TIME       
+  <chr>   <chr>            <chr>            <chr>            <chr>           
+1 Depth   0.0462 (±0.0030) 0.0245 (±0.0024) 0.0728 (±0.0047) 0.0718 (±0.0151)
+2 Secchi  0.0282 (±0.0039) 0.0470 (±0.0050) 0.0295 (±0.0054) 0.0693 (±0.0117)
+3 Chla    0.0238 (±0.0014) 0.0378 (±0.0030) 0.0232 (±0.0051) 0.0543 (±0.0134)
+4 Pho     0.0193 (±0.0013) 0.0230 (±0.0017) 0.0194 (±0.0024) 0.0193 (±0.0054)
+5 Nit     0.0179 (±0.0011) 0.0207 (±0.0015) 0.0133 (±0.0046) 0.0236 (±0.0090)
+6 DO2_mg  0.0161 (±0.0019) 0.0132 (±0.0007) 0.0192 (±0.0030) 0.0204 (±0.0057)
+7 Temp    0.0102 (±0.0005) 0.0216 (±0.0008) 0.0177 (±0.0030) 0.0296 (±0.0104)
+
+All manuscript tables (Tables 2, 3, and 4) successfully saved to: ./Tables
+COMPLETED: 06_Generate_Manuscript_Tables.R in 0.02 minutes.
+
+======================================================================
+EXECUTING: 07_Plot_Fig1_Spatial_Block_Map.R | Started at: 16:36:11
+======================================================================
+COMPLETED: 07_Plot_Fig1_Spatial_Block_Map.R in 0.02 minutes.
+
+======================================================================
+EXECUTING: 08_Plot_Figs2_3_4_SHAP_Analysis.R | Started at: 16:36:13
+======================================================================
+Figure 2 successfully saved to: ./Figures/Figure2_Temporal_SHAP_Stability.png
+Figure 3 successfully saved to: ./Figures/Figure3_Spatial_SHAP_Stability.png
+Figure 4 successfully saved to: ./Figures/Figure4_Spatial_SHAP_Beeswarm.png
+COMPLETED: 08_Plot_Figs2_3_4_SHAP_Analysis.R in 0.04 minutes.
+
+======================================================================
+EXECUTING: 09_Plot_Figs5_6_S3_Spatial_Ensemble.R | Started at: 16:36:15
+======================================================================
+Figure 5 successfully saved to: ./Figures/Figure5_Temporal_TTI_Spatial_Ensemble.png
+Figure 6 successfully saved to: ./Figures/Figure6_Spatio_Temporal_TTI_Ensemble_Grid.png
+Supplementary Figure S3 successfully saved to: ./Figures/Figure_S3_Ensemble_Uncertainty_Maps.png
+COMPLETED: 09_Plot_Figs5_6_S3_Spatial_Ensemble.R in 0.05 minutes.
+
+======================================================================
+EXECUTING: 10_Plot_FigsS1_S2_Confusion_Matrices.R | Started at: 16:36:19
+======================================================================
+Figure_S1 (MLP_SPAT) successfully saved to: ./Figures/Figure_S1_Confusion_Matrix_MLP_SPAT.png
+Figure_S2 (LSTM_SPAT) successfully saved to: ./Figures/Figure_S2_Confusion_Matrix_LSTM_SPAT.png
+COMPLETED: 10_Plot_FigsS1_S2_Confusion_Matrices.R in 0.02 minutes.
+
+======================================================================
+ALL R PIPELINE STEPS COMPLETED SUCCESSFULLY in 216.73 minutes.
+Finished at: 2026-11-26 16:36:21 CET
+======================================================================

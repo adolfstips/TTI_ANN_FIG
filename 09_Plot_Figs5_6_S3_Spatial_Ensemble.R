@@ -117,7 +117,7 @@ p_fig5 <- ggplot(final_fig5_df, aes(x = Year, y = Mean_TTI, color = Model, shape
 
 fig5_file <- file.path(fig_dir, "Figure5_Temporal_TTI_Spatial_Ensemble.png")
 ggsave(fig5_file, plot = p_fig5, width = 8.5, height = 5.5, dpi = 500, bg = "white")
-message("Figure 5 successfully saved to: ", fig5_file)
+cat("Figure 5 successfully saved to: ", fig5_file, "\n", sep = "")
 
 # ==============================================================================
 # 3. GENERATE FIGURE 6: SPATIO-TEMPORAL TTI RECONSTRUCTION (1970, 1995, 2020)
@@ -202,7 +202,7 @@ p_fig6 <- ggplot(panel_collection, aes(x = Longitude, y = Latitude)) +
 
 fig6_file <- file.path(fig_dir, "Figure6_Spatio_Temporal_TTI_Ensemble_Grid.png")
 ggsave(fig6_file, plot = p_fig6, width = 7.48, height = 9.5, dpi = 500, bg = "white")
-message("Figure 6 successfully saved to: ", fig6_file)
+cat("Figure 6 successfully saved to: ", fig6_file, "\n", sep = "")
 
 # ==============================================================================
 # 4. GENERATE SUPPLEMENTARY FIGURE S3: ENSEMBLE MEAN & UNCERTAINTY (SD) MAPS
@@ -294,5 +294,5 @@ p_fig_s3 <- p_s3_mean + p_s3_sd +
 
 figs3_file <- file.path(fig_dir, "Figure_S3_Ensemble_Uncertainty_Maps.png")
 ggsave(figs3_file, plot = p_fig_s3, width = 8.5, height = 9.5, dpi = 500, bg = "white")
-message("Supplementary Figure S3 successfully saved to: ", figs3_file)
+cat("Supplementary Figure S3 successfully saved to: ", figs3_file, "\n", sep = "")
 
